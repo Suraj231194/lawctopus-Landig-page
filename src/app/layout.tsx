@@ -10,6 +10,9 @@ const outfit = Outfit({
 export const metadata: Metadata = {
   title: "Expert Course on 'Mastering Contract Drafting and Freelancing'",
   description: "Lawctopus 6-Month Long Course Mastering Contract Drafting and Freelancing.",
+  icons: {
+    icon: '/favicon.png',
+  },
 };
 
 export default function RootLayout({
