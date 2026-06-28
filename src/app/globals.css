@@ -1,26 +1,88 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+  
+  --color-brand-blue: #0b1f3f;
+  --color-brand-orange: #f28b22;
+  --color-brand-orange-hover: #d97718;
+  --color-brand-red: #9F0101;
+  --color-brand-red-hover: #7D0101;
+  --color-brand-yellow: #fcb900;
+  --color-brand-gray: #f5f6f8;
+  --color-text-dark: #333333;
+  --color-text-muted: #666666;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply font-sans bg-white text-gray-900;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans text-brand-blue font-bold tracking-tight;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent; 
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d5db; 
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af; 
+}
+
+/* Hide scrollbar completely for specific elements */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Specific Elementor Heading Overrides for ArticleBody */
+.elementor-kit-283457 h2, .elementor-kit-283457 h3, .elementor-kit-283457 h4 {
+    font-family: "Outfit", sans-serif !important;
+    color: #000000f2 !important;
+}  
+
+.postcontent h2 {
+    font-size: 28px !important;
+    line-height: 150% !important;
+}
+
+.postcontent a {
+    font-family: "Outfit", sans-serif !important;
+    border-bottom: 2px solid #FF9C00;
+    text-decoration: none;
+    color: #0000ee;
+    font-weight: 600;
+}
+
+.postcontent p, .postcontent ol li, .postcontent ul li {
+    font-size: 19px;
+    line-height: 165%;
+    word-wrap: break-word;
+    margin-bottom: 10px;
+    color: #000000f2;
+    font-family: "Georgia", serif;
+    font-weight: 400;
+}
+
+.postcontent ol, .postcontent ul {
+    margin-block-end: 0.9rem;
 }
